@@ -1,0 +1,114 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.camera-box {
+  width: 100%;
+  max-width: 640px;
+  position: relative;
+  background-color: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.camera-box video {
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: block;
+}
+
+.controls {
+  display: flex;
+  gap: 15px;
+}
+
+button {
+  padding: 12px 24px;
+  background-color: #646cff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 600;
+}
+
+button:hover {
+  background-color: #535bf2;
+}
+
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.stop-btn {
+  background-color: #ed213a;
+}
+
+.stop-btn:hover {
+  background-color: #d3182d;
+}
+
+.upload-btn {
+  background-color: #28a745;
+}
+
+.upload-btn:hover {
+  background-color: #218838;
+}
+
+.cancel-btn {
+  background-color: #6c757d;
+}
+
+.preview-action {
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  width: 100%;
+}
+
+.gallery {
+  width: 100%;
+  margin-top: 40px;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.media-item {
+  background-color: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.media-item img, .media-item video {
+  width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.media-item p {
+  margin-bottom: 10px;
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

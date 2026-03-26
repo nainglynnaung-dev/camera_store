@@ -1,0 +1,7 @@
+com\example\camerastorage\model\Media$MediaBuilder.class
+com\example\camerastorage\controller\MediaController$MediaInfo.class
+com\example\camerastorage\model\Media.class
+com\example\camerastorage\controller\MediaController.class
+com\example\camerastorage\service\MediaService.class
+com\example\camerastorage\repository\MediaRepository.class
+com\example\camerastorage\CameraStorageApplication.class
