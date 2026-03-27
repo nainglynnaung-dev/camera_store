@@ -119,7 +119,10 @@ function App() {
 
   return (
     <div className="container">
-      <h1>Camera & Video Storage</h1>
+      <div className="header-section">
+        <h1>VisionVault</h1>
+        <p>Capture and archive your moments directly to your secure cloud storage.</p>
+      </div>
       
       <div className="camera-box">
         <video ref={videoRef} autoPlay playsInline muted />
@@ -127,35 +130,53 @@ function App() {
       </div>
 
       <div className="controls">
-        <button onClick={capturePhoto} disabled={recording}>Capture Photo</button>
+        <button className="capture-btn" onClick={capturePhoto} disabled={recording}>
+          <span>📸</span> Capture Photo
+        </button>
         {!recording ? (
-          <button onClick={startRecording}>Start Recording</button>
+          <button onClick={startRecording}>
+            <span>🎥</span> Start Recording
+          </button>
         ) : (
-          <button onClick={stopRecording} className="stop-btn">Stop Recording</button>
+          <button onClick={stopRecording} className="stop-btn">
+            <span>⏹️</span> Stop Recording
+          </button>
         )}
       </div>
 
       {capturedFile && (
         <div className="preview-action">
-          <p>Captured: {capturedFile.name}</p>
-          <button onClick={uploadMedia} disabled={uploading} className="upload-btn">
-            {uploading ? 'Uploading...' : 'Upload to Database'}
-          </button>
-          <button onClick={() => setCapturedFile(null)} className="cancel-btn">Discard</button>
+          <div className="preview-header">
+            <h3>Ready for Storage</h3>
+            <p>File: {capturedFile.name}</p>
+          </div>
+          <div className="actions">
+            <button onClick={uploadMedia} disabled={uploading} className="upload-btn">
+              {uploading ? '🚀 Uploading...' : '💾 Save to Database'}
+            </button>
+            <button onClick={() => setCapturedFile(null)} className="cancel-btn">
+              Discard
+            </button>
+          </div>
         </div>
       )}
 
       <div className="gallery">
-        <h2>Saved Media</h2>
+        <h2>History Repository</h2>
         <div className="media-grid">
           {mediaList.map((media) => (
             <div key={media.id} className="media-item">
-              <p>{media.name}</p>
-              {media.type.startsWith('image') ? (
-                <img src={`http://localhost:8080/api/media/${media.id}`} alt={media.name} />
-              ) : (
-                <video src={`http://localhost:8080/api/media/${media.id}`} controls />
-              )}
+              <div className="media-content">
+                {media.type.startsWith('image') ? (
+                  <img src={`http://localhost:8080/api/media/${media.id}`} alt={media.name} />
+                ) : (
+                  <video src={`http://localhost:8080/api/media/${media.id}`} controls />
+                )}
+              </div>
+              <div className="media-info">
+                <span>{media.type.split('/')[1]}</span>
+                <p>{media.name}</p>
+              </div>
             </div>
           ))}
         </div>

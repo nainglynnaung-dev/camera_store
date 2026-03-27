@@ -22,7 +22,6 @@ public class Media {
 
     private String type;
 
-    @Lob
     @Column(name = "data", columnDefinition = "bytea")
     private byte[] data;
 }

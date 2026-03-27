@@ -28,9 +28,9 @@ public class MediaController {
             Media media = mediaService.storeMedia(file);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body("File uploaded successfully: " + media.getName());
-        } catch (IOException e) {
+        } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Could not upload file: " + file.getOriginalFilename());
+                    .body("Could not upload file: " + file.getOriginalFilename() + ". Error: " + e.getMessage());
         }
     }
 
